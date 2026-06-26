@@ -1,0 +1,97 @@
+node44
+Jupyter Notebook will run on port 5601
+[I 2026-06-25 13:08:09.658 ServerApp] jupyter_lsp | extension was successfully linked.
+[I 2026-06-25 13:08:09.664 ServerApp] jupyter_server_terminals | extension was successfully linked.
+[W 2026-06-25 13:08:09.667 LabApp] 'runtime_dir' was found in both NotebookApp and ServerApp. This is likely a recent change. This config will only be set in NotebookApp. Please check if you should also config these traits in ServerApp for your purpose.
+[I 2026-06-25 13:08:09.671 ServerApp] jupyterlab | extension was successfully linked.
+[W 2026-06-25 13:08:09.673 JupyterNotebookApp] 'runtime_dir' was found in both NotebookApp and ServerApp. This is likely a recent change. This config will only be set in NotebookApp. Please check if you should also config these traits in ServerApp for your purpose.
+[I 2026-06-25 13:08:09.677 ServerApp] notebook | extension was successfully linked.
+[I 2026-06-25 13:08:10.386 ServerApp] notebook_shim | extension was successfully linked.
+[I 2026-06-25 13:08:10.465 ServerApp] notebook_shim | extension was successfully loaded.
+[I 2026-06-25 13:08:10.468 ServerApp] jupyter_lsp | extension was successfully loaded.
+[I 2026-06-25 13:08:10.469 ServerApp] jupyter_server_terminals | extension was successfully loaded.
+[I 2026-06-25 13:08:10.482 LabApp] JupyterLab extension loaded from /home/mitarb/mackensen/anaconda3/envs/pymer4/lib/python3.11/site-packages/jupyterlab
+[I 2026-06-25 13:08:10.482 LabApp] JupyterLab application directory is /home/mitarb/mackensen/anaconda3/envs/pymer4/share/jupyter/lab
+[I 2026-06-25 13:08:10.483 LabApp] Extension Manager is 'pypi'.
+[I 2026-06-25 13:08:10.601 ServerApp] jupyterlab | extension was successfully loaded.
+[I 2026-06-25 13:08:10.612 ServerApp] notebook | extension was successfully loaded.
+[I 2026-06-25 13:08:10.612 ServerApp] Serving notebooks from local directory: /home/mitarb/mackensen/sepsis_variants_proj_pub
+[I 2026-06-25 13:08:10.612 ServerApp] Jupyter Server 2.16.0 is running at:
+[I 2026-06-25 13:08:10.613 ServerApp] http://node44:5601/tree?token=766ced774274ac115c1527b4fbd36fc9cea1116c50312179
+[I 2026-06-25 13:08:10.613 ServerApp]     http://127.0.0.1:5601/tree?token=766ced774274ac115c1527b4fbd36fc9cea1116c50312179
+[I 2026-06-25 13:08:10.613 ServerApp] Use Control-C to stop this server and shut down all kernels (twice to skip confirmation).
+[C 2026-06-25 13:08:10.632 ServerApp] 
+    
+    To access the server, open this file in a browser:
+        file:///home/mitarb/mackensen/.local/share/jupyter/runtime/jpserver-664664-open.html
+    Or copy and paste one of these URLs:
+        http://node44:5601/tree?token=766ced774274ac115c1527b4fbd36fc9cea1116c50312179
+        http://127.0.0.1:5601/tree?token=766ced774274ac115c1527b4fbd36fc9cea1116c50312179
+[I 2026-06-25 13:08:10.992 ServerApp] Skipped non-installed server(s): bash-language-server, dockerfile-language-server-nodejs, javascript-typescript-langserver, jedi-language-server, julia-language-server, pyright, python-language-server, python-lsp-server, r-languageserver, sql-language-server, texlab, typescript-language-server, unified-language-server, vscode-css-languageserver-bin, vscode-html-languageserver-bin, vscode-json-languageserver-bin, yaml-language-server
+[I 2026-06-25 13:08:30.711 ServerApp] 302 GET / (@10.0.0.101) 0.85ms
+[I 2026-06-25 13:08:30.719 JupyterNotebookApp] 302 GET /tree? (@10.0.0.101) 1.12ms
+[I 2026-06-25 13:08:46.469 ServerApp] User 77f2d9a7a9cb4d68a3df22eda15347f6 logged in.
+[I 2026-06-25 13:08:46.471 ServerApp] 302 POST /login?next=%2Ftree%3F (77f2d9a7a9cb4d68a3df22eda15347f6@10.0.0.101) 2.75ms
+[I 2026-06-25 13:09:03.866 ServerApp] Kernel started: cb2ee9e2-6cdd-44ed-a53d-f61b71f385cf
+[I 2026-06-25 13:09:04.935 ServerApp] Connecting to kernel cb2ee9e2-6cdd-44ed-a53d-f61b71f385cf.
+[W 2026-06-25 13:09:04.937 ServerApp] The websocket_ping_timeout (90000) cannot be longer than the websocket_ping_interval (30000).
+    Setting websocket_ping_timeout=30000
+[I 2026-06-25 13:09:04.942 ServerApp] Connecting to kernel cb2ee9e2-6cdd-44ed-a53d-f61b71f385cf.
+[I 2026-06-25 13:09:04.952 ServerApp] Connecting to kernel cb2ee9e2-6cdd-44ed-a53d-f61b71f385cf.
+[W 2026-06-25 13:09:04.989 ServerApp] Got events for closed stream <zmq.eventloop.zmqstream.ZMQStream object at 0x14f4a9e82410>
+[I 2026-06-25 13:09:08.550 ServerApp] Connecting to kernel cb2ee9e2-6cdd-44ed-a53d-f61b71f385cf.
+[I 2026-06-25 13:11:03.670 ServerApp] Saving file at /experiments/analysis/sepsis3_vs_gold_eval.ipynb
+[I 2026-06-25 13:13:03.849 ServerApp] Saving file at /experiments/analysis/sepsis3_vs_gold_eval.ipynb
+[I 2026-06-25 13:15:03.935 ServerApp] Saving file at /experiments/analysis/sepsis3_vs_gold_eval.ipynb
+[I 2026-06-25 13:17:04.016 ServerApp] Saving file at /experiments/analysis/sepsis3_vs_gold_eval.ipynb
+[I 2026-06-25 13:18:26.139 ServerApp] Saving file at /experiments/analysis/sepsis3_vs_gold_eval.ipynb
+[I 2026-06-25 13:21:44.542 ServerApp] Saving file at /experiments/analysis/sepsis3_vs_gold_eval.ipynb
+[I 2026-06-25 13:21:52.435 ServerApp] Kernel restarted: cb2ee9e2-6cdd-44ed-a53d-f61b71f385cf
+[I 2026-06-25 13:21:52.440 ServerApp] Starting buffering for cb2ee9e2-6cdd-44ed-a53d-f61b71f385cf:fe679c4b-cb2e-4b5e-9a94-acecffd97806
+[I 2026-06-25 13:21:52.465 ServerApp] Connecting to kernel cb2ee9e2-6cdd-44ed-a53d-f61b71f385cf.
+[I 2026-06-25 13:21:52.465 ServerApp] Restoring connection for cb2ee9e2-6cdd-44ed-a53d-f61b71f385cf:fe679c4b-cb2e-4b5e-9a94-acecffd97806
+[I 2026-06-25 13:22:36.527 ServerApp] Saving file at /experiments/analysis/sepsis3_vs_gold_eval.ipynb
+[I 2026-06-25 13:22:37.974 ServerApp] Saving file at /experiments/analysis/sepsis3_vs_gold_eval.ipynb
+[I 2026-06-25 13:22:45.730 ServerApp] Starting buffering for cb2ee9e2-6cdd-44ed-a53d-f61b71f385cf:fe679c4b-cb2e-4b5e-9a94-acecffd97806
+[I 2026-06-25 13:22:48.417 ServerApp] Connecting to kernel cb2ee9e2-6cdd-44ed-a53d-f61b71f385cf.
+[I 2026-06-25 13:22:48.676 ServerApp] Starting buffering for cb2ee9e2-6cdd-44ed-a53d-f61b71f385cf:a5da2cb2-c5d7-44aa-a8e4-9888240db57a
+[I 2026-06-25 13:22:48.855 ServerApp] Kernel started: bec276a3-efda-4a3a-9323-9fba2eadbde9
+[I 2026-06-25 13:22:49.865 ServerApp] Connecting to kernel bec276a3-efda-4a3a-9323-9fba2eadbde9.
+[I 2026-06-25 13:23:07.575 ServerApp] Saving file at /experiments/analysis/sepsis3_inter_dif_eval.ipynb
+[I 2026-06-25 13:23:20.465 ServerApp] Saving file at /experiments/analysis/sepsis3_inter_dif_eval.ipynb
+[I 2026-06-25 13:23:21.536 ServerApp] Saving file at /experiments/analysis/sepsis3_inter_dif_eval.ipynb
+[I 2026-06-25 13:23:29.654 ServerApp] Saving file at /experiments/analysis/sepsis3_inter_dif_eval.ipynb
+[I 2026-06-25 13:23:30.911 ServerApp] Saving file at /experiments/analysis/sepsis3_inter_dif_eval.ipynb
+[I 2026-06-25 13:23:34.269 ServerApp] Starting buffering for bec276a3-efda-4a3a-9323-9fba2eadbde9:3a039e0a-f172-40ad-abdd-9ec72223cdb1
+[W 2026-06-25 13:23:35.504 ServerApp] Notebook experiments/analysis/choose_9_representativ_defs.ipynb is not trusted
+[I 2026-06-25 13:23:36.359 ServerApp] Connecting to kernel cb2ee9e2-6cdd-44ed-a53d-f61b71f385cf.
+[I 2026-06-25 13:23:36.374 ServerApp] Connecting to kernel bec276a3-efda-4a3a-9323-9fba2eadbde9.
+[W 2026-06-25 13:23:36.555 ServerApp] Notebook experiments/analysis/choose_9_representativ_defs.ipynb is not trusted
+[I 2026-06-25 13:23:36.566 ServerApp] Starting buffering for cb2ee9e2-6cdd-44ed-a53d-f61b71f385cf:690514f8-a157-45b2-a046-e5aef284de19
+[I 2026-06-25 13:23:36.593 ServerApp] Starting buffering for bec276a3-efda-4a3a-9323-9fba2eadbde9:5521e968-583f-4a31-980d-5b65bf2c593e
+[I 2026-06-25 13:23:36.719 ServerApp] Kernel started: ded5ab0f-252b-4bb9-afd7-b2b35f2e4591
+[I 2026-06-25 13:23:38.004 ServerApp] Connecting to kernel ded5ab0f-252b-4bb9-afd7-b2b35f2e4591.
+[I 2026-06-25 13:24:51.967 ServerApp] Saving file at /experiments/analysis/choose_9_representativ_defs.ipynb
+[W 2026-06-25 13:24:51.967 ServerApp] Notebook experiments/analysis/choose_9_representativ_defs.ipynb is not trusted
+[I 2026-06-25 13:25:51.014 ServerApp] Starting buffering for ded5ab0f-252b-4bb9-afd7-b2b35f2e4591:af973585-c7ee-4ed0-8440-9b56c0ff9d70
+[I 2026-06-25 13:25:54.671 ServerApp] Connecting to kernel cb2ee9e2-6cdd-44ed-a53d-f61b71f385cf.
+[I 2026-06-25 13:25:54.685 ServerApp] Connecting to kernel bec276a3-efda-4a3a-9323-9fba2eadbde9.
+[I 2026-06-25 13:25:54.700 ServerApp] Connecting to kernel ded5ab0f-252b-4bb9-afd7-b2b35f2e4591.
+[I 2026-06-25 13:25:54.873 ServerApp] Starting buffering for cb2ee9e2-6cdd-44ed-a53d-f61b71f385cf:3c175d8d-e897-4b6b-a862-d07581de25a9
+[I 2026-06-25 13:25:54.874 ServerApp] Starting buffering for bec276a3-efda-4a3a-9323-9fba2eadbde9:40e558a4-1117-4c35-a82b-52b12c24a90e
+[I 2026-06-25 13:25:54.874 ServerApp] Starting buffering for ded5ab0f-252b-4bb9-afd7-b2b35f2e4591:ccf7372b-79fd-4ef9-96f8-bbe69f7a004a
+[I 2026-06-25 13:25:55.065 ServerApp] Kernel started: af368351-79f5-4509-adfe-31ea1cfc2fc0
+[I 2026-06-25 13:25:56.366 ServerApp] Connecting to kernel af368351-79f5-4509-adfe-31ea1cfc2fc0.
+[I 2026-06-25 13:27:54.904 ServerApp] Saving file at /experiments/analysis/case_study_defintions.ipynb
+[I 2026-06-25 13:28:22.256 ServerApp] Connecting to kernel cb2ee9e2-6cdd-44ed-a53d-f61b71f385cf.
+[I 2026-06-25 13:28:22.264 ServerApp] Connecting to kernel bec276a3-efda-4a3a-9323-9fba2eadbde9.
+[I 2026-06-25 13:28:22.277 ServerApp] Connecting to kernel ded5ab0f-252b-4bb9-afd7-b2b35f2e4591.
+[I 2026-06-25 13:28:22.292 ServerApp] Connecting to kernel af368351-79f5-4509-adfe-31ea1cfc2fc0.
+[I 2026-06-25 13:28:22.442 ServerApp] Starting buffering for cb2ee9e2-6cdd-44ed-a53d-f61b71f385cf:7e5f5b2a-70bb-4495-8a22-c67119d05867
+[I 2026-06-25 13:28:22.445 ServerApp] Starting buffering for ded5ab0f-252b-4bb9-afd7-b2b35f2e4591:6f6be55a-db67-49ca-9aa8-4af1a689936d
+[I 2026-06-25 13:28:22.447 ServerApp] Starting buffering for bec276a3-efda-4a3a-9323-9fba2eadbde9:7e330601-f2e1-4dc6-b819-0d784789fe3b
+[I 2026-06-25 13:28:22.580 ServerApp] Connecting to kernel cb2ee9e2-6cdd-44ed-a53d-f61b71f385cf.
+[I 2026-06-25 13:28:22.787 ServerApp] Starting buffering for cb2ee9e2-6cdd-44ed-a53d-f61b71f385cf:a67bb6a9-4db5-4e28-b50a-3c5e3756accf
+[I 2026-06-25 13:29:55.621 ServerApp] Saving file at /experiments/analysis/case_study_defintions.ipynb
+[W 2026-06-25 14:07:56.367 ServerApp] WebSocket ping timeout after 119997 ms.
+[I 2026-06-25 14:08:01.370 ServerApp] Starting buffering for af368351-79f5-4509-adfe-31ea1cfc2fc0:a5769626-4f76-4bfb-aaa4-ed1e271472e1

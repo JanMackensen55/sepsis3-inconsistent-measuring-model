@@ -1,0 +1,6 @@
+*.pkl
+*.sh
+*.ipynb_checkpoints
+__pycache__
+data/mimic_data/mimic_iii_icu_extended.csv
+data/umm_data/*.csv

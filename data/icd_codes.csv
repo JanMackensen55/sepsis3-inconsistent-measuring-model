@@ -1,0 +1,231 @@
+ICD-Code;categorie;description
+001;infection;Cholera
+001.0;infection;Cholera due to Vibrio cholerae
+001.1;infection;Cholera due to Vibrio cholerae eltor
+001.9;infection;Cholera, unspecified
+002;infection;Typhoid/paratyphoid fever
+002.0;infection;Typhoid fever
+002.1;infection;Paratyphoid fever A
+002.2;infection;Paratyphoid fever B
+002.3;infection;Paratyphoid fever C
+002.9;infection;Paratyphoid fever, unspecified
+003;infection;Other salmonella infection
+003.0;infection;Salmonella gastroenteritis
+003.1;infection;Salmonella septicemia
+003.8;infection;Other specified salmonella infections
+003.9;infection;Salmonella infection, unspecified
+004;infection;Shigellosis
+004.0;infection;Shigella dysenteriae
+004.1;infection;Shigella flexneri
+004.2;infection;Shigella boydii
+004.3;infection;Shigella sonnei
+004.8;infection;Other Shigella infections
+004.9;infection;Shigellosis, unspecified
+005;infection;Other food poisoning
+005.0;infection;Staphylococcal food poisoning
+005.1;infection;Botulism food poisoning
+005.2;infection;Salmonella food poisoning
+005.3;infection;Other specified food poisoning
+005.9;infection;Food poisoning, unspecified
+008;infection;Intestinal infection not otherwise classified
+008.0;infection;E. coli enteritis
+008.1;infection;Other bacterial enteritis
+008.2;infection;Amebiasis
+008.3;infection;Gastroenteritis due to other protozoa
+008.4;infection;Viral enteritis
+008.5;infection;Enterocolitis due to Clostridium difficile
+008.8;infection;Other specified intestinal infections
+008.9;infection;Intestinal infection, unspecified
+009;infection;Ill-defined intestinal infection
+010;infection;Primary tuberculosis infection
+010.0;infection;Primary tuberculous infection, respiratory
+010.1;infection;Primary tuberculous infection, other
+010.9;infection;Primary tuberculosis infection, unspecified
+011;infection;Pulmonary tuberculosis
+011.0;infection;Tuberculosis of lung, bacteriologically confirmed
+011.1;infection;Tuberculosis of lung, not confirmed
+011.2;infection;Tuberculosis of lung, other
+011.9;infection;Pulmonary tuberculosis, unspecified
+012;infection;Other respiratory tuberculosis
+012.0;infection;Tuberculosis of larynx
+012.1;infection;Tuberculosis of trachea
+012.2;infection;Tuberculosis of bronchus
+012.8;infection;Other specified respiratory tuberculosis
+012.9;infection;Respiratory tuberculosis, unspecified
+013;infection;Central nervous system tuberculosis
+013.0;infection;Tuberculosis of meninges
+013.1;infection;Tuberculosis of brain
+013.8;infection;Other CNS tuberculosis
+013.9;infection;CNS tuberculosis, unspecified
+014;infection;Intestinal tuberculosis
+014.0;infection;Tuberculosis of small intestine
+014.1;infection;Tuberculosis of large intestine
+014.8;infection;Other intestinal tuberculosis
+014.9;infection;Intestinal tuberculosis, unspecified
+015;infection;Tuberculosis of bone and joint
+015.0;infection;Tuberculosis of shoulder and upper arm
+015.1;infection;Tuberculosis of forearm
+015.2;infection;Tuberculosis of hand
+015.3;infection;Tuberculosis of pelvis
+015.4;infection;Tuberculosis of thigh
+015.5;infection;Tuberculosis of leg
+015.6;infection;Tuberculosis of ankle and foot
+015.7;infection;Tuberculosis of other specified bones
+015.9;infection;Tuberculosis of unspecified bones
+016;infection;Genitourinary tuberculosis
+016.0;infection;Tuberculosis of kidney
+016.1;infection;Tuberculosis of bladder
+016.2;infection;Tuberculosis of ureter
+016.3;infection;Tuberculosis of prostate
+016.4;infection;Tuberculosis of epididymis
+016.5;infection;Tuberculosis of genital organs, female
+016.8;infection;Other genitourinary tuberculosis
+016.9;infection;Genitourinary tuberculosis, unspecified
+017;infection;Tuberculosis not otherwise classified
+017.0;infection;Tuberculosis of lymph nodes
+017.1;infection;Tuberculosis of skin
+017.2;infection;Tuberculosis of other specified sites
+017.9;infection;Tuberculosis, unspecified
+018;infection;Miliary tuberculosis
+020;infection;Plague
+020.0;infection;Bubonic plague
+020.1;infection;Septicemic plague
+020.2;infection;Pneumonic plague
+020.8;infection;Other specified forms of plague
+020.9;infection;Plague, unspecified
+021;infection;Tularemia
+021.0;infection;Glandular tularemia
+021.1;infection;Ulceroglandular tularemia
+021.2;infection;Oculoglandular tularemia
+021.3;infection;Oral tularemia
+021.8;infection;Other specified tularemia
+021.9;infection;Tularemia, unspecified
+022;infection;Anthrax
+022.0;infection;Cutaneous anthrax
+022.1;infection;Gastrointestinal anthrax
+022.2;infection;Pulmonary anthrax
+022.8;infection;Other specified forms of anthrax
+022.9;infection;Anthrax, unspecified
+023;infection;Brucellosis
+023.0;infection;Brucella abortus
+023.1;infection;Brucella melitensis
+023.2;infection;Brucella suis
+023.8;infection;Other specified brucellosis
+023.9;infection;Brucellosis, unspecified
+024;infection;Glanders
+025;infection;Melioidosis
+026;infection;Rat-bite fever
+027;infection;Other bacterial zoonoses
+030;infection;Leprosy
+031;infection;Other mycobacterial disease
+032;infection;Diphtheria
+033;infection;Whooping cough
+034;infection;Streptococcal throat/scarlet fever
+035;infection;Erysipelas
+036;infection;Meningococcal infection
+037;infection;Tetanus
+038;infection;Septicemia
+038.0;infection;Gram-negative septicemia
+038.1;infection;Staphylococcal septicemia
+038.2;infection;Pneumococcal septicemia
+038.3;infection;Streptococcal septicemia
+038.8;infection;Other specified septicemia
+038.9;infection;Septicemia, unspecified
+039;infection;Actinomycotic infections
+040;infection;Other bacterial diseases
+041;infection;Bacterial infection in other diseases not otherwise specified
+090;infection;Congenital syphilis
+091;infection;Early symptomatic syphilis
+092;infection;Early syphilis latent
+093;infection;Cardiovascular syphilis
+094;infection;Neurosyphilis
+095;infection;Other late symptomatic syphilis
+096;infection;Late syphilis latent
+097;infection;Other and unspecified syphilis
+098;infection;Gonococcal infections
+100;infection;Leptospirosis
+101;infection;Vincent’s angina
+102;infection;Yaws
+103;infection;Pinta
+104;infection;Other spirochetal infection
+110;infection;Dermatophytosis
+111;infection;Dermatomycosis not otherwise classified or specified
+112;infection;Candidiasis
+114;infection;Coccidioidomycosis
+115;infection;Histoplasmosis
+116;infection;Blastomycotic infection
+117;infection;Other mycoses
+118;infection;Opportunistic mycoses
+320;infection;Bacterial meningitis
+320.0;infection;Hemophilus meningitis
+320.1;infection;Pneumococcal meningitis
+320.2;infection;Staphylococcal meningitis
+320.3;infection;Streptococcal meningitis
+320.8;infection;Other specified bacterial meningitis
+320.9;infection;Bacterial meningitis, unspecified
+322;infection;Meningitis, unspecified
+324;infection;Central nervous system abscess
+325;infection;Phlebitis of intracranial sinus
+420;infection;Acute pericarditis
+421;infection;Acute or subacute endocarditis
+451;infection;Thrombophlebitis
+461;infection;Acute sinusitis
+462;infection;Acute pharyngitis
+463;infection;Acute tonsillitis
+464;infection;Acute laryngitis/tracheitis
+465;infection;Acute upper respiratory infection of multiple sites/not otherwise specified
+481;infection;Pneumococcal pneumonia
+482;infection;Other bacterial pneumonia
+485;infection;Bronchopneumonia with organism not otherwise specified
+486;infection;Pneumonia, organism not otherwise specified
+491.21;infection;Acute exacerbation of obstructive chronic bronchitis
+494;infection;Bronchiectasis
+510;infection;Empyema
+513;infection;Lung/mediastinum abscess
+540;infection;Acute appendicitis
+541;infection;Appendicitis not otherwise specified
+542;infection;Other appendicitis
+562.01;infection;Diverticulitis of small intestine without hemorrhage
+562.03;infection;Diverticulitis of small intestine with hemorrhage
+562.11;infection;Diverticulitis of colon without hemorrhage
+562.13;infection;Diverticulitis of colon with hemorrhage
+566;infection;Anal and rectal abscess
+567;infection;Peritonitis
+569.5;infection;Intestinal abscess
+569.83;infection;Perforation of intestine
+572.0;infection;Abscess of liver
+572.1;infection;Portal pyemia
+575.0;infection;Acute cholecystitis
+590;infection;Kidney infection
+597;infection;Urethritis/urethral syndrome
+599.0;infection;Urinary tract infection not otherwise specified
+601;infection;Prostatic inflammation
+614;infection;Female pelvic inflammation disease
+615;infection;Uterine inflammatory disease
+616;infection;Other female genital inflammation
+681;infection;Cellulitis, finger/toe
+682;infection;Other cellulitis or abscess
+683;infection;Acute lymphadenitis
+686;infection;Other local skin infection
+711.0;infection;Pyogenic arthritis
+730;infection;Osteomyelitis
+790.7;infection;Bacteremia
+996.6;infection;Infection or inflammation of device/graft
+998.5;infection;Postoperative infection
+999.3;infection;Infectious complication of medical care not otherwise classified
+96.7;od;Continuous invasive mechanical ventilation
+286.6;od;Defibrination syndrome
+286.9;od;Coagulation defect, unspecified
+287.4;od;Secondary thrombocytopenia
+287.5;od;Thrombocytopenia, unspecified
+293;od;Transient mental disorders due to conditions classified elsewhere
+348.1;od;Anoxic brain damage
+348.3;od;Cerebral edema
+458;od;Hypotension
+570;od;Acute and subacute necrosis of liver
+573.4;od;Cholangitis
+584;od;Acute renal failure
+785.5;od;Shock without mention of trauma
+995.91;sepsis;Systemic inflammatory response syndrome due to infectious process without acute organ dysfunction
+995.92;sepsis;Severe sepsis, systemic inflammatory response syndrome due to infectious process with organ dysfunction
+785.52;sepsis;Septic shock

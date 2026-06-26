@@ -1,0 +1,29 @@
+{
+    "constant_vars":{
+        "data_type":"eicu",
+        "dataset_file": "../data/eICU/eicu_preprocessed_n.pkl",
+        "var_file": "../data/eICU/vars_left_after_matching.txt",
+        "fio2_var": "FiO2",
+        "urine_var": "Urine",
+        "icd_template":"../data/icd_codes.csv",
+        "default_file":"../data/eICU/defaults.json",
+        "add_sofa_vars": ["d Dobutamine ratio", "d Dopamine ratio", "d Epinephrine ratio", "d Norepinephrine ratio", "d Milrinone", "d Vasopressin"]
+    },
+    "vars":{
+        "dataset":{
+            "binning": ["worst_sofa"],
+            "sofa_typ": ["sofa", "sofa2"],
+            "missing_value":["lcvf", "interpolation", "default_value"]
+        },
+        "sepsis":{
+            "sepsis_timing": ["first"],
+            "si_typ":["abx"],
+            "clinicalSofa": [true],
+            "siWindow": [[48, 24], [24,24], [24, 12]],
+            "od_definition": {"delta":{"odFunc": ["current_vs_minimum", "current_vs_start", "min_max", "current_vs_min_6h", "current_vs_min_24h", "current_vs_last_outside"]}, "baseline": {"odFunc": ["first_value"]}},
+            "t_sepsis": ["t_sofa", "t_si", "min", "max"],
+            "tp_window": [[24, 0]],
+            "max_sofa":["24"]
+        }
+    } 
+}
