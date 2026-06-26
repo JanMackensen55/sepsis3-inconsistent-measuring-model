@@ -1,0 +1,32 @@
+{
+    "constant_vars":{
+        "data_type":"mimic",
+        "dataset_file": "../data/mimic_data/mimic_iii_preprocessed_extended_notes_icds.pkl",
+        "var_file": "../data/mimic_data/vars_left_after_matching.txt",
+        "gold_file": "",
+        "fio2_var": "FiO2",
+        "urine_var": "Urine",
+        "default_file":"../data/mimic_data/defaults.json",
+        "gold_data":"../data/mimic_data/mimic_sepsis_gold.csv",
+        "start_end_data":"../data/mimic_data/mimic_iii_icu_extended.csv",
+        "add_sofa_vars": ["Dobutamine", "Dopamine", "Epinephrine", "Norepinephrine", "Vasopressin", "Milrinone"],
+        "additional_data": {}
+    },
+    "vars":{
+        "dataset":{
+            "binning": ["first_value"],
+            "sofa_typ": ["sofa2", "sofa"],
+            "missing_value":["lcvf", "interpolation", "default_value"]
+        },
+        "sepsis":{
+            "sepsis_timing": ["first"],
+            "si_typ":["sepsis_3", "cdc_ase", "sepsis_3_with_2abx", "abx_and_blood", "abx"],
+            "clinicalSofa": [true],
+            "siWindow": [[48, 24], [24, 12], [24, 24]],
+            "od_definition": {"delta":{"odFunc": ["current_vs_minimum", "current_vs_start", "min_max", "current_vs_min_6h", "current_vs_min_24h", "current_vs_last_outside"]}, "baseline": {"odFunc": ["first_value"]}},
+            "t_sepsis": ["t_sofa", "t_si", "min", "max"],
+            "tp_window": [[12, 12]],
+            "max_sofa":["24"]
+        }
+    }
+}

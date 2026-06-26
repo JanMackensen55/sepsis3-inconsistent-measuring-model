@@ -1,0 +1,36 @@
+HR
+WBC
+Temperature
+PaCO2
+RR
+pH
+Bilirubin (Total)
+BUN
+Creatinine (Blood)
+DBP
+FiO2
+MBP
+PaO2
+SBP
+Platelets
+Lactate
+Bicarbonate
+Hgb
+Lymphocytes
+Sodium
+O2 Saturation
+Glucose
+Base Excess
+Chloride
+Calcium Total
+Potassium
+Urine
+ALT
+AST
+CRP
+heart_time_volume
+lipase
+quick_score
+SVO2
+stroke_volume
+SVRI
