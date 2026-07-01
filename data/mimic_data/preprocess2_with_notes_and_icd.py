@@ -2,6 +2,7 @@ import pandas as pd
 from tqdm import tqdm
 import pickle
 import numpy as np
+import argparse
 
 
 def f(x):
@@ -22,9 +23,14 @@ def inv_list(x, start=0):
         d[x[i]] = i
     return d
 
+parser = argparse.ArgumentParser(prog='mimic_preprocessing_1')
+parser.add_argument("--datapath", type=str, default="mimiciii/1.4/", help="Path to MIMIC-3 data")
+args = parser.parse_args()
+
+mimic_data_dir = args.datapath
+
 
 # Read extracted time series data.
-mimic_data_dir = "mimiciii/1.4/"
 events = pd.read_csv(
     "mimic_iii_events_extended.csv",
     usecols=["HADM_ID", "ICUSTAY_ID", "CHARTTIME", "VALUENUM", "TABLE", "NAME"],

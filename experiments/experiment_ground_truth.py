@@ -15,7 +15,7 @@ warnings.filterwarnings("ignore")
 
 sys.path.append('../')
 from utils import get_comb_from_dic
-from evaluation_functions import annotation_criteria_lindner_et_al, score_func_physionet, acc, phi_coefficient, f1_score, annotation_criteria_patient_level
+from evaluation_functions import annotation_criteria_lindner_et_al, acc, phi_coefficient, f1_score, annotation_criteria_patient_level
 
 
 sys.path.append('../sepsis_def/')

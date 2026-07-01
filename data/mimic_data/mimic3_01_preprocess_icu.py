@@ -2,8 +2,13 @@ import pandas as pd
 from tqdm import tqdm
 import numpy as np
 
+import argparse
 
-mimic_data_dir = "mimiciii/1.4/"
+parser = argparse.ArgumentParser(prog='mimic_preprocessing_1')
+parser.add_argument("--datapath", type=str, default="mimiciii/1.4/", help="Path to MIMIC-3 data")
+args = parser.parse_args()
+
+mimic_data_dir = args.datapath
 
 # Get all ICU stays.
 icu = pd.read_csv(

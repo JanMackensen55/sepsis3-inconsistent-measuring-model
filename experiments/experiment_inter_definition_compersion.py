@@ -250,7 +250,7 @@ def compute_mixed_effects_model(df, metric, var_components):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(prog="Experiment 2: Sepsis-3 Compared to Ground Truth",
+    parser = argparse.ArgumentParser(prog="Experiment 1: Inter-Definition Comparison",
                                      description="This programme executes the LMEMs for all implementation variants.")
     parser.add_argument("--dataset", type=str, default="umm", help="Choose between ‘umm’, ‘mimic’ or ‘eicu’ as the dataset.")
     parser.add_argument("--n_cpu", type=int, default=1 , help="The number of CPUs to be used for multiprocessing.")
@@ -268,6 +268,8 @@ if __name__ == "__main__":
         raise ValueError
     
     if args.eval_type == "crosstab":
-        main(setup_file, args.dataset, args.n_cpus, ["f1", "mcc", "sensitivity", "specificity"])
+        main(setup_file, args.dataset, args.n_cpu, ["f1", "mcc", "sensitivity", "specificity"])
     elif args.eval_type == "cosine":
         main_cosine(setup_file, args.dataset, args.n_cpus)
+    else:
+        raise ValueError

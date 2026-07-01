@@ -6,6 +6,9 @@ from umm_datahandler import umm_data_agent
 from mimic_datahandler import mimic_data_agent
 from eicu_datahandler import eicu_data_agent
 
+sys.path.append('../')
+from utils import get_comb_from_dic
+
 def init_vars(setup_vars):
     with open(setup_vars) as f:
         d = json.load(f)
@@ -45,7 +48,6 @@ def create_dataset(constant_vars, data_comb, onset_filter=True):
                 urine_var=constant_vars["urine_var"],
                 add_sofa_vars=constant_vars["add_sofa_vars"],
                 default_file=constant_vars["default_file"],
-                gold_data=constant_vars["gold_data"],
                 start_end_data=constant_vars["start_end_data"],
                 binning=data_comb["binning"],
                 sofa_typ=data_comb["sofa_typ"],

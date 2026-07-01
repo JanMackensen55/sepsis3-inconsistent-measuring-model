@@ -4,9 +4,16 @@ import joblib
 import re
 from tqdm import tqdm
 import warnings
+import argparse
 warnings.filterwarnings("ignore")
 tqdm.pandas()
 
+
+parser = argparse.ArgumentParser(prog='eicu_preprocessing')
+parser.add_argument("--datapath", type=str, default="eicu-crd/2.0/", help="Path to eICU data")
+args = parser.parse_args()
+
+mimic_data_dir = args.datapath
 DATA_PATH = "eicu-crd/2.0/"
 
 def calculate_stroke_volume(vitalP_list, vitalA_list):
