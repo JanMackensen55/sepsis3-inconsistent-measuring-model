@@ -1,20 +1,18 @@
 {
     "constant_vars":{
         "data_type":"umm",
-        "dataset_file": "../data/umm_data/ZZ2_icca.csv",
+        "dataset_file": "../data/umm_data/icca.csv",
         "var_file": "../data/umm_data/vars_left_after_matching.txt",
-        "demo_file":"../data/umm_data/ZZ1_patients.csv",
-        "icd_file":"../data/umm_data/ZZ3_icd.csv",
-        "text_file":"../data/umm_data/ZZ6_notes.csv",
-        "gold_file": "../data/umm_data/ZZ4_umm_2.csv",
-        "vent_file": "../data/umm_data/Z35_ptVentilation.csv",
-        "rrt_file": "../data/umm_data/R28_rrt_combined_corr.csv",
-        "ecmo_file":"../data/umm_data/ecmo_umm.csv",
-        "full_questionnaire":"../data/umm_data/ZZ11_umm_full_questionnaire.csv",
+        "demo_file":"../data/umm_data/patients.csv",
+        "icd_file":"../data/umm_data/icd.csv",
+        "gold_file": "../data/umm_data/gold.csv",
+        "vent_file": "../data/umm_data/ventilation.csv",
+        "rrt_file": "../data/umm_data/rrt.csv",
+        "ecmo_file":"../data/umm_data/ecmo.csv",
         "fio2_var": "v_fio2",
         "urine_var": "b_urine",
-        "blood_file": "../data/umm_data/ZZ5_mibi_results_Pipe.csv",
-        "abx_file": "../data/umm_data/ZZ8_antibiose.csv",
+        "blood_file": "../data/umm_data/mibi.csv",
+        "abx_file": "../data/umm_data/antibiose.csv",
         "default_file":"../data/umm_data/defaults.json",
         "add_sofa_vars": ["d_dobutamine", "d_dopamine", "d_adrenaline", "d_noradrenaline"],
         "additional_data": {}
@@ -23,8 +21,7 @@
         "dataset":{
             "binning": ["worst_sofa"],
             "sofa_typ": ["sofa2", "sofa"],
-            "missing_value":["lcvf", "interpolation", "default_value"],
-            "organ_rule_out":["no"]
+            "missing_value":["lcvf", "interpolation", "default_value"]
         },
         "sepsis":{
             "sepsis_timing": ["first"],

@@ -22,14 +22,12 @@ def create_dataset(constant_vars, data_comb, onset_filter=True):
                 data_file=constant_vars["dataset_file"],
                 demo_file=constant_vars["demo_file"],
                 icd_file=constant_vars["icd_file"],
-                text_file=constant_vars["text_file"],
                 mibi_file=constant_vars["blood_file"],
                 antibio_file=constant_vars["abx_file"],
                 gold_file=constant_vars["gold_file"],
                 vent_file=constant_vars["vent_file"],
                 rrt_file=constant_vars["rrt_file"],
                 ecmo_file=constant_vars["ecmo_file"],
-                full_questionnaire=constant_vars["full_questionnaire"],
                 add_sofa_vars=constant_vars["add_sofa_vars"],
                 fio2_var=constant_vars["fio2_var"],
                 urine_var=constant_vars["urine_var"],
@@ -37,7 +35,6 @@ def create_dataset(constant_vars, data_comb, onset_filter=True):
                 binning=data_comb["binning"],
                 sofa_typ=data_comb["sofa_typ"],
                 missing_value=data_comb["missing_value"],
-                organ_rule_out=data_comb["organ_rule_out"],
                 onset_filter=onset_filter
             )
     if constant_vars["data_type"] == "mimic":

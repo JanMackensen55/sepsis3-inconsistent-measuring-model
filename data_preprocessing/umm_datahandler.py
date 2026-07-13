@@ -13,9 +13,9 @@ from compute_sofa import sofa, sofa2
 
 class umm_data_agent:
     def __init__(self, var_file, data_file, demo_file, icd_file,
-                 text_file, mibi_file, antibio_file, gold_file, vent_file, rrt_file, ecmo_file,
-                 full_questionnaire, add_sofa_vars, fio2_var, urine_var, default_file,
-                 binning="first_value", sofa_typ="sofa2", missing_value="lcvf", organ_rule_out="no", onset_filter=True):
+                 mibi_file, antibio_file, gold_file, vent_file, rrt_file, ecmo_file,
+                 add_sofa_vars, fio2_var, urine_var, default_file,
+                 binning="first_value", sofa_typ="sofa2", missing_value="lcvf", onset_filter=True):
         with open(default_file) as f:
             self.default_values = json.load(f)
         self.fio2_var = fio2_var
@@ -23,7 +23,6 @@ class umm_data_agent:
         self.urine_var = urine_var
         self.binning = binning
         self.missing_value = missing_value # lcvf, interpolation, default_value
-        self.organ_rule_out = organ_rule_out
         self.var_names = [var_name.strip() for var_name in utils.load_file(var_file)]
         self.var2ind_map = utils.names2indices(self.var_names)
         self.add_sofa_vars = add_sofa_vars
@@ -49,9 +48,6 @@ class umm_data_agent:
 
         data, mins, ranges, day_dict = self.time_to_hours(data)
 
-        texts = pd.read_csv(open(text_file, 'r'), delimiter="|")
-        data = self.init_text_data(data, demo, texts, mins)
-
         mibi = pd.read_csv(open(mibi_file, 'r'), delimiter="|")
         data = self.init_mibi_data(data, demo, mibi, mins, ranges)
 
@@ -76,11 +72,7 @@ class umm_data_agent:
         gold = pd.read_csv(open(gold_file, 'r'), delimiter=",")
         gold, good_indices, data = self.init_gold_data(gold, demo, data, mins, ranges)
 
-        questionnaire = pd.read_csv(open(full_questionnaire, 'r'), delimiter=";")
-        questionnaire_dict = self.init_questionnaire_data(questionnaire, demo, mins, ranges)
-
         icd_dict = self.compute_icd_dict(data)
-        text_dict = self.compute_text_dict(data)
         demo_dict = self.compute_demo_dict(data)
 
         data_antibiotics = data.query('variable == "Antibiotics"').copy()
@@ -106,11 +98,10 @@ class umm_data_agent:
 
         suplementary_sofa, sofa_var_names, sofa_v2i_map = self.compute_sup_sofa(data_dict, sofa_data, max_record_time, demo_dict)
         
-        dysfunction_dict = self.get_organs_dysfunctions(questionnaire_dict, data_dict)
 
         complete_data = self.compute_complete_data(data_dict, antibiotics_dict, blood_dict, fluid_dict, rrt_dict, vent_dict, ecmo_dict, suplementary_sofa, demo_dict,
-                                                        icd_dict, text_dict, questionnaire_dict, good_indices, sofa_var_names,
-                                                        gold, self.var2ind_map, sofa_v2i_map, dysfunction_dict, day_dict)
+                                                        icd_dict, good_indices, sofa_var_names,
+                                                        gold, self.var2ind_map, sofa_v2i_map, day_dict)
         self.complete_data = self.apply_data_filter(complete_data)
         
     def get_data(self):
@@ -541,38 +532,10 @@ class umm_data_agent:
         return supplementary_sofa_data, sofa_var_names, sofa_var2ind_map
     
     
-    def get_organs_dysfunctions(self, questionnaire_dict, data_dict):
-        def patient_organ_dysfunction(key, questionnaire_dict, data_dict):
-            organs = ['Knochenmark', 'Herz', 'Leber', 'Niere', 'Gastrointestinal', 'Lunge', 'Gehirn', 'Gerinnungssystem']
-            data_len = len(data_dict[key]["data_imput"])
-            dysfunction_dic = {}
-            for organ in organs:
-                dysfunction = np.zeros(data_len)
-                if key in questionnaire_dict:
-                    for time in questionnaire_dict[key]:
-                        if time >= data_len:
-                            continue
-                        one_quest = questionnaire_dict[key][time]
-                        if "Organdysfunktion" in one_quest and one_quest["Organdysfunktion"] == "Ja":
-                            if 'Ort'in one_quest and one_quest["Ort"] == organ:
-                                if 'akut oder "neu"' in one_quest and one_quest['akut oder "neu"'] == 'akut':
-                                    dysfunction[int(time)] = 1
-                                if 'chronisch' in one_quest and one_quest['chronisch'] == 'chronisch':
-                                    dysfunction[int(time):] =  1
-                dysfunction = utils.fill_between_ones(dysfunction, 36)
-                dysfunction = utils.remove_short_flags(dysfunction, 72)
-                if np.any(dysfunction == 1):
-                    first = np.argmax(dysfunction == 1)
-                    dysfunction[first:] = 1
-                dysfunction_dic[organ] = dysfunction
-            return dysfunction_dic
-    
-        return {key: patient_organ_dysfunction(key, questionnaire_dict, data_dict) for key in data_dict}
-    
     
     def compute_complete_data(self, data_dict, antibiotics_dict, blood_dict, fluid_dict, rrt_dict, vent_dict, ecmo_dict, suplementary_sofa, demo_dict,
-                              icd_dict, text_dict, questionnaire_dict, good_indices, sofa_var_names, gold,
-                              v2i_map, sofa_v2i_map, dysfunction_dict, day_dict):
+                              icd_dict, good_indices, sofa_var_names, gold,
+                              v2i_map, sofa_v2i_map, day_dict):
         for ts_id in data_dict.keys():
             n_hours = data_dict[ts_id]["data_zero"].shape[0]  # total length of time series
             if ts_id in suplementary_sofa:
@@ -598,26 +561,16 @@ class umm_data_agent:
                 data_dict[ts_id].update({"icd_codes": icd_dict[ts_id]})
             else:
                 data_dict[ts_id].update({"icd_codes": []})
-            if ts_id in text_dict:
-                data_dict[ts_id].update({"texts": text_dict[ts_id]})
-            if ts_id in questionnaire_dict: 
-                data_dict[ts_id].update({"questionnaire": questionnaire_dict[ts_id]})
-            if ts_id in dysfunction_dict:
-                data_dict[ts_id].update({"organ_dysfunction": dysfunction_dict[ts_id]})
         complete_ts = data_dict
         complete_data = {}
         for ts_ind in complete_ts:
             if data_dict[ts_ind]["data_imput"].shape[0] < 2: continue
             if ts_ind not in good_indices: continue
             complete_data[ts_ind] = data_dict[ts_ind]
-            #try:
             if self.sofa_type == "sofa":
-                complete_data[ts_ind].update({'sofa': sofa(data_dict[ts_ind], v2i_map, sofa_v2i_map, dataset=self.name, organ_ro=self.organ_rule_out)})
+                complete_data[ts_ind].update({'sofa': sofa(data_dict[ts_ind], v2i_map, sofa_v2i_map, dataset=self.name)})
             elif self.sofa_type == "sofa2":
-                complete_data[ts_ind].update({'sofa': sofa2(data_dict[ts_ind], v2i_map, sofa_v2i_map, dataset=self.name, organ_ro=self.organ_rule_out)})
-            #except Exception as e:
-            #    print(e)
-            #    del complete_data[ts_ind]
+                complete_data[ts_ind].update({'sofa': sofa2(data_dict[ts_ind], v2i_map, sofa_v2i_map, dataset=self.name)})
         for _, row in gold.iterrows():
             ts_ind = row["encounterid"]
             if ts_ind in complete_data:
@@ -653,19 +606,17 @@ class umm_data_agent:
 if __name__ == "__main__":
     data_agnet = umm_data_agent(
         var_file='../data/umm_data/vars_left_after_matching.txt',
-        data_file='../data/umm_data/ZZ2_icca.csv',
-        demo_file='../data/umm_data/ZZ1_patients.csv',
-        icd_file='../data/umm_data/ZZ3_icd.csv',
-        text_file='../data/umm_data/ZZ6_notes.csv',
-        mibi_file='../data/umm_data/ZZ5_mibi_results_Pipe.csv',
-        antibio_file='../data/umm_data/ZZ8_antibiose.csv',
-        gold_file='../data/umm_data/ZZ4_umm_2.csv',
-        vent_file='../data/umm_data/Z35_ptVentilation.csv',
-        rrt_file='../data/umm_data/R28_rrt_combined_corr.csv',
-        full_questionnaire="../data/umm_data/ZZ11_umm_full_questionnaire.csv",
+        data_file='../data/umm_data/icca.csv',
+        demo_file='../data/umm_data/patients.csv',
+        icd_file='../data/umm_data/icd.csv',
+        mibi_file='../data/umm_data/mibi.csv',
+        antibio_file='../data/umm_data/antibiose.csv',
+        gold_file='../data/umm_data/gold.csv',
+        vent_file='../data/umm_data/ventilation.csv',
+        rrt_file='../data/umm_data/rrt.csv',
         add_sofa_vars= ["d_dobutamine", "d_dopamine", "d_adrenaline", "d_noradrenaline"],
         default_file="../data/umm_data/defaults.json",
-        ecmo_file="../data/umm_data/ecmo_umm.csv",
+        ecmo_file="../data/umm_data/ecmo.csv",
         fio2_var='v_fio2',
         urine_var='b_urine',
         binning="first_value",

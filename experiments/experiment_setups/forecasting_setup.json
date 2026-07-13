@@ -1,0 +1,17 @@
+{
+    "0":"Gold",
+    "1":{"si_window":[48,24],"sofa_typ": "sofa","od_definition":"baseline", "sepsis_odFunc":"first_value", "t_sepsis":"min", "si_typ": "abx"},
+    "2":{"si_window":[48,24],"sofa_typ": "sofa","od_definition":"baseline", "sepsis_odFunc":"first_value", "t_sepsis":"t_sofa", "si_typ": "sepsis_3"},
+    "3":{"si_window":[48,24],"sofa_typ": "sofa","od_definition":"delta", "sepsis_odFunc":"current_vs_min_24h", "t_sepsis":"t_sofa", "si_typ": "abx"},
+    "4":{"si_window":[48,24],"sofa_typ": "sofa","od_definition":"delta", "sepsis_odFunc":"current_vs_last_outside", "t_sepsis":"t_si", "si_typ": "abx"},
+    "5":{"si_window":[48,24],"sofa_typ": "sofa","od_definition":"delta", "sepsis_odFunc":"current_vs_last_outside", "t_sepsis":"min", "si_typ": "abx_and_blood"},
+    "6":{"si_window":[48,24],"sofa_typ": "sofa","od_definition":"delta", "sepsis_odFunc":"current_vs_min_24h", "t_sepsis":"t_sofa", "si_typ": "sepsis_3"},
+    "7":{"si_window":[48,24],"sofa_typ": "sofa","od_definition":"delta", "sepsis_odFunc":"current_vs_min_6h", "t_sepsis":"max", "si_typ": "abx_and_blood"},
+    "8":{"si_window":[48,24],"sofa_typ": "sofa","od_definition":"delta", "sepsis_odFunc":"min_max", "t_sepsis":"t_sofa", "si_typ": "sepsis_3"},
+    "9":{"si_window":[48,24],"sofa_typ": "sofa","od_definition":"delta", "sepsis_odFunc":"current_vs_min_24h", "t_sepsis":"max", "si_typ": "sepsis_3_with_2abx"},
+    "worst":{"si_window":[48,24],"sofa_typ": "sofa","od_definition":"baseline", "sepsis_odFunc":"first_value", "t_sepsis":"min", "si_typ": "abx"},
+    "physio":{"si_window":[24,12],"sofa_typ": "sofa","od_definition":"delta", "sepsis_odFunc":"current_vs_min_24h", "t_sepsis":"min", "si_typ": "cdc_ase"},
+    "mimic":{"si_window":[48,24],"sofa_typ": "sofa","od_definition":"baseline", "sepsis_odFunc":"first_value", "t_sepsis":"min", "si_typ": "sepsis_3"},
+    "moor":{"si_window":[48,24],"sofa_typ": "sofa","od_definition":"delta", "sepsis_odFunc":"current_vs_minimum", "t_sepsis":"t_sofa", "si_typ": "sepsis_3"},
+    "best": {"si_window":[48,24],"sofa_typ": "sofa2","od_definition":"delta", "sepsis_odFunc":"min_max", "t_sepsis":"t_si", "si_typ": "sepsis_3_with_2abx"}
+}

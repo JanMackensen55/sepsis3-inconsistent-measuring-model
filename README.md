@@ -92,7 +92,7 @@ Experiment 2 compares the annotations produced by the different Sepsis-3 impleme
 To run the experiment, first execute:
 
 ```bash
-python3 experiment_ground_truth.py --dataset umm --n_cpu 1
+python experiment_ground_truth.py --dataset umm --n_cpu 1
 ```
 
 **Arguments:**
@@ -104,6 +104,48 @@ python3 experiment_ground_truth.py --dataset umm --n_cpu 1
 The results can then be visualized using the following notebooks:
 - `experiments/analysis/case_study_defintions.ipynb`
 - `experiments/analysis/sepsis3_vs_gold_eval.ipynb`
+
+
+## Experiment 3: Sepsis Prediction
+Experiment 3 uses the different Sepsis-3 implementation variants to train a prediction model, which is then evaluated on ground-truth data. As a comparison, a model trained directly on the ground-truth data is also evaluated.
+ 
+Since this experiment relies on a different set of dependencies than Experiments 1 and 2, a separate Conda environment is required. The corresponding `.yml` file, `ml.yml`, can be found in the `machine_learning/` directory.
+ 
+```bash
+conda env create -f machine_learning/ml.yml
+conda activate <env-name>
+```
+ 
+Once the environment is set up, run the following script from the `experiments/` directory to reproduce the experiment described in the paper:
+ 
+```bash
+python experiment_sepsis_forecasting.py --normalize --seed 42 --task class --warmup_steps 400 --decay_steps 70000 --fold 0 --thresh_min 0.01 --thresh_max 1 --thresh_step 0.01 --interval 6 --epochs 100 --patience 100 --batch_size 64 --learning_rate 3e-5 --tag umm --stride 6 --min_hours 24 --growing --balanced_val
+```
+ 
+**Arguments:**
+| Argument | Description |
+|---|---|
+| `--normalize` | Normalizes the input features |
+| `--seed` | Random seed for reproducibility |
+| `--task` | Task type (`reg` = regression, `class` = classification) |
+| `--warmup_steps` | Number of learning-rate warmup steps |
+| `--decay_steps` | Number of learning-rate decay steps |
+| `--fold` | Cross-validation fold number |
+| `--thresh_min` | Minimum threshold for classification |
+| `--thresh_max` | Maximum threshold for classification |
+| `--thresh_step` | Step size for the classification threshold |
+| `--interval` | Growing-window interval |
+| `--epochs` | Number of training epochs |
+| `--patience` | Early-stopping patience |
+| `--batch_size` | Size of the training batches |
+| `--learning_rate` | Learning rate |
+| `--tag` | Tag for the Weights & Biases (wandb) run |
+| `--stride` | Window step size |
+| `--min_hours` | Minimum number of hours for growing windows |
+| `--growing` | Use growing windows |
+| `--balanced_val` | Use balanced sampling for validation |
+
+
 
 ## Citation
 
