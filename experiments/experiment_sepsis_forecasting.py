@@ -33,8 +33,6 @@ def parse_args():
     parser.add_argument("--eval_test", action="store_true", help="If --eval_only, evaluate on test set? Else valid set.")
     parser.add_argument("--interpret", action="store_true")
     parser.add_argument("--neptune", default=False, help="Log to Neptune?")
-    parser.add_argument("--wandb", default=True, help="Log to Wandb?")
-    parser.add_argument("--tag", type=str, default="debug", help="Tag for wandb run")
     parser.add_argument("--normalize", default=True, action="store_true", help="Normalize input features?")
     parser.add_argument("--cross_valid", default=True, action="store_true", help="Enable cross-validation?")
     parser.add_argument("--fold", default=1, type=int, help="Cross-validation fold number")
@@ -123,8 +121,9 @@ def create_dataset(setup_file, setups, missing_values):
     constant_vars, _ = init_vars(setup_file)
     new_dic = {}
     names = []
-    for setup in setups:
-        if not(isinstance(setup, dict)):
+    for key in setups:
+        print(setups[key])
+        if not(isinstance(setups[key], dict)):
             continue
         data = umm_data_agent(
             var_file=constant_vars["var_file"],
@@ -142,12 +141,12 @@ def create_dataset(setup_file, setups, missing_values):
             urine_var=constant_vars["urine_var"],
             default_file=constant_vars["default_file"],
             binning="worst_sofa",
-            sofa_typ=setup["sofa_typ"],
+            sofa_typ=setups[key]["sofa_typ"],
             missing_value=missing_values,
             onset_filter=True
         )
-        sepsis_func = sepsis3(True, setup["si_window"], setup["od_definition"], setup["sepsis_odFunc"], setup["t_sepsis"], setup["si_typ"], "24")
-        setup_name = "&".join(f"{k}__{v}" for k, v in setup.items())
+        sepsis_func = sepsis3(True, setups[key]["si_window"], setups[key]["od_definition"], setups[key]["sepsis_odFunc"], setups[key]["t_sepsis"], setups[key]["si_typ"], "24")
+        setup_name = "&".join(f"{k}__{v}" for k, v in setups[key].items())
         names.append(setup_name)
         confusion_matrix = {"tn":0, "tp":0, "fn":0, "fp":0}
         for pa_id in data.get_patient_keys():
@@ -161,8 +160,8 @@ def create_dataset(setup_file, setups, missing_values):
             if not(pa_id in new_dic):
                 new_dic[pa_id] = patient_data
             new_dic[pa_id].update({setup_name: t_sepsis})
-        idx2labels = {0:"gold"}
-        idx2labels.update({i+1:name for i, name in enumerate(names)})
+    idx2labels = {0:"gold"}
+    idx2labels.update({i+1:name for i, name in enumerate(names)})
     return new_dic, idx2labels
 
 def main(data_setup, sepsis_setup_file, args, missing_values="lcvf"):
@@ -170,11 +169,12 @@ def main(data_setup, sepsis_setup_file, args, missing_values="lcvf"):
         sepsis_setups = json.load(f)
     data_dic , idx2label = create_dataset(data_setup, sepsis_setups, missing_values)
     make_train_val_test_split(data_dic, dataset_name="umm", seed=17, train_frac=0.7, val_frac=0.1, test_frac=0.2,)
+    label2idx = {v: k for k, v in idx2label.items()}
     for key in tqdm(idx2label):
         args.name = f"UMM_${key}_lr${args.learning_rate}_interval${args.interval}_fold${args.fold}"
         args.label = idx2label[key]
         args.group = f"window_${args.interval}_${args.learning_rate}_${args.warmup_steps}_${args.decay_steps}_${args.epochs}_${args.seed}"
-        train_main(args)
+        train_main(args, label2idx)
         gc.collect()
         torch.cuda.empty_cache()
         torch.cuda.ipc_collect()

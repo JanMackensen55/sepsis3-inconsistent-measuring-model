@@ -48,6 +48,8 @@ class umm_data_agent:
 
         data, mins, ranges, day_dict = self.time_to_hours(data)
 
+        data=(data[["encounterid", "encounternumber", "hour", "variablename", "value", "TABLE",  "textvalue"]])
+
         mibi = pd.read_csv(open(mibi_file, 'r'), delimiter="|")
         data = self.init_mibi_data(data, demo, mibi, mins, ranges)
 

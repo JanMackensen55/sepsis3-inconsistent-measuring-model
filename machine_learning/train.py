@@ -29,9 +29,6 @@ import importlib
 from analyse import shapley, interpret, correlation
 from train_val_template import preprocess, validate, train
 
-import wandb
-
-from label_def import label2idx
 
 def init_neptune(args):
 
@@ -52,15 +49,6 @@ def init_neptune(args):
 
     return run
 
-
-def init_wandb(args):
-    run = wandb.init(
-        project="mc",           
-        name=getattr(args, "name", None),  
-        config=vars(args),           
-        tags=[args.tag],  
-    )
-    return run
 
 
 def clone_args(args, updates=None):
@@ -133,12 +121,9 @@ def seed_everything(seed=42):
 
 
 
-def train_main(args):
+def train_main(args, label2idx):
     seed_everything(args.seed)
-    if args.wandb:
-        run = init_wandb(args)
-    else:
-        run = {}
+    run = {}
         
     print(args)
     print(f" *********** Starting run {args.name} ! *********** ")
@@ -175,7 +160,6 @@ def train_main(args):
         pos_weight = 0.5 * num_neg / num_pos
         args.pos_weight = pos_weight
         print(f"Using pos_weight of {args.pos_weight} (num_pos: {num_pos}, num_neg: {num_neg}).")
-        wandb.config.update({"pos_weight": args.pos_weight}, allow_val_change=True)
         print(f"Loaded training data with shape ({len(train_x)}, length, {train_x[0].shape[-1]}) and {len(train_y)}.")
     # ----- Normalization using train data -----
     if not os.path.isfile(normalizers_path):
@@ -276,8 +260,6 @@ def train_main(args):
         print(f"Did correlation analysis, exiting.")
         if args.neptune:
             run.stop()
-        if args.wandb:
-            run.finish()
             
         exit()
 
@@ -310,9 +292,7 @@ def train_main(args):
         print(f"Tested, achieved {tst_loss_p} loss, {tst_auroc} auroc, {tst_f1} f1 at {tst_thrsh} threshold, finishing up!")
 
         if args.neptune:
-            run.stop()
-        if args.wandb:
-            run.finish()    
+            run.stop()    
         
         exit()
 
@@ -324,8 +304,6 @@ def train_main(args):
 
         if args.neptune:
             run.stop()
-        if args.wandb:
-            run.finish()
         exit()
 
     if args.shap:
@@ -336,8 +314,6 @@ def train_main(args):
 
         if args.neptune:
             run.stop()
-        if args.wandb:
-            run.finish()
         exit()
 
 
@@ -413,5 +389,3 @@ def train_main(args):
 
     if args.neptune:
         run.stop()
-    if args.wandb:
-        run.finish()
