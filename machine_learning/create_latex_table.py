@@ -1,3 +1,9 @@
+import re
+import os
+from pathlib import Path
+import json
+import numpy as np
+
 def fmt_float(x, ndigits=2, bold=False):
     s = f"{x:.{ndigits}f}"
     return f"\\bf{{{s}}}" if bold else s
@@ -31,6 +37,116 @@ def get_test_ids(train_block):
 
     return sorted(set(test_ids))
 
+def mean_std_dict(dict_list):
+    """
+    Input: list of dicts, all with identical numeric keys.
+    Output: dict where each key = "mean ± std"
+    """
+    out = {}
+    keys = dict_list[0].keys()
+
+    for k in keys:
+        arr = np.array([d[k] for d in dict_list], dtype=float)
+        if k in ["tp", "tn", "fp", "fn"]:
+            # sum
+            total = arr.sum()
+            out[k] = int(total)
+            continue
+        mean, std = arr.mean(), arr.std()
+        out[k] = {
+            "mean": float(mean),
+            "std": float(std)
+        }
+    # compute overall f1
+    out['f1'] = float(2 * out['tp'] / (2 * out['tp'] + out['fp'] + out['fn'])) if (2 * out['tp'] + out['fp'] + out['fn']) > 0 else 0.0
+
+    return out
+
+def extract_metrics(d, prefix):
+    """prefix = test_{label_index}_balanced / test_{label_index}_unbalanced"""
+    return {
+        "f1_per_fold": d[prefix]["f1"],
+        "auroc": d[prefix]["auroc"],
+        "thrsh": d[prefix]["thrsh"],
+        "tp": d[prefix]["tp"],
+        "tn": d[prefix]["tn"],
+        "fp": d[prefix]["fp"],
+        "fn": d[prefix]["fn"],
+        'f1_epoch': d['f1_epoch'],
+        'auroc_epoch': d['auroc_epoch']
+    }
+
+def load_json(path):
+    with open(path, "r") as f:
+        return json.load(f)
+
+def process_group(file_list):
+    if len(file_list) == 0:
+        return {}
+
+    results_auroc = {}
+    results_f1 = {}
+
+    for path in file_list:
+        d = load_json(path)
+        d = d[list(d.keys())[0]]  # 取第一个 key 对应的内容
+        for k, v in d.items():
+            if isinstance(v, dict):
+                if k not in results_f1:
+                    results_f1[k] = []
+                if k not in results_auroc:
+                    results_auroc[k] = []
+                g = extract_metrics(d, k)
+                if "f1" in k:
+                    results_f1[k].append(g)
+                elif 'auroc' in k:
+                    results_auroc[k].append(g)
+    
+    ret = {}
+    for k, v in d.items():
+        if isinstance(v, dict):
+            ret[k] = mean_std_dict(results_f1[k]) if "f1" in k else mean_std_dict(results_auroc[k])
+    
+    return ret
+
+def compute_summary_file(args):
+    data_groups = {}
+    MODE = "growing" if args.growing else "sliding"
+    DATA_DIR = "prediction_results/"+args.group
+    pattern = re.compile(
+        r'^(?P<label>\d+)_'          # label_index
+        r'(?P<interval>\d+)_'              # interval (e.g. 6)
+        r'(?P<fold>\d+)_'                # fold  (e.g. 0)
+        r'(?:(?P<balanced>balanced)_)?'  # optional "balanced_"
+        r'(?P<mode>growing|sliding)_'    # mode
+        r'(?P<start>\d+)\.json$'          # start hour
+    )
+    for fname in os.listdir(DATA_DIR):
+        match = pattern.match(fname)
+        if not match:
+            continue
+        train_label, interval, fold, balanced_flag, mode, start_hour = match.groups()
+        if int(interval) != int(args.interval):
+            continue
+        fold = int(fold)
+        balanced = (balanced_flag == "balanced")
+
+        key = f"{train_label.lower()}_{'balanced' if balanced else 'unbalanced'}"
+        if key not in data_groups:
+            data_groups[key] = []
+        data_groups[key].append(os.path.join(DATA_DIR, fname))
+    summary_output = {}
+
+    for key, files in data_groups.items():
+        label, bal = key.split("_")
+        balanced = bal == "balanced"
+
+        summary_output[key] = process_group(files)
+    out_path = f"{DATA_DIR}/summary.json"
+    with open(out_path, "w") as f:
+        json.dump(summary_output, f, indent=4)
+    print("Saved:", out_path)
+
 def make_big_latex_table(
     results,
     balanced=True,
@@ -38,7 +154,9 @@ def make_big_latex_table(
     stride=6,
     cv=False,
     output_path="big_table_balanced.tex",
-):
+):  
+    with open(results, 'r') as f:
+        results = json.load(f)
     lines = []
 
     bal_text = "Balanced" if balanced else "Unbalanced"

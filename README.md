@@ -139,7 +139,6 @@ python experiment_sepsis_forecasting.py --normalize --seed 42 --task class --war
 | `--patience` | Early-stopping patience |
 | `--batch_size` | Size of the training batches |
 | `--learning_rate` | Learning rate |
-| `--tag` | Tag for the Weights & Biases (wandb) run |
 | `--stride` | Window step size |
 | `--min_hours` | Minimum number of hours for growing windows |
 | `--growing` | Use growing windows |

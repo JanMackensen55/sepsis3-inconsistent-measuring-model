@@ -113,7 +113,7 @@ def make_train_val_test_split(
 ):
 
     assert abs(train_frac + val_frac + test_frac - 1.0) < 1e-6
-    base = f"data/dataset-{dataset_name}/preprocessed_cv5"
+    base = f"data/dataset-{dataset_name}/preprocessed"
     os.makedirs(base, exist_ok=True)
     keys, y = get_keys_labels(data)
 
@@ -144,7 +144,7 @@ def make_train_val_test_split(
     train_keys = trainval_keys[train_idx_rel]
     val_keys = trainval_keys[val_idx_rel]
 
-    write_pickle(os.path.join(base, "train_3fold.pickle"), subset_dict(data, train_keys))
+    write_pickle(os.path.join(base, "train.pickle"), subset_dict(data, train_keys))
     write_pickle(os.path.join(base, "valid.pickle"), subset_dict(data, val_keys))
     write_pickle(os.path.join(base, "test.pickle"), subset_dict(data, test_keys))
 

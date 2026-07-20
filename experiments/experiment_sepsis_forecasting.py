@@ -4,6 +4,8 @@ import sys
 import copy
 from tqdm import tqdm
 import json
+import gc
+import torch
 
 sys.path.append('../')
 from evaluation_functions import annotation_criteria_lindner_et_al
@@ -15,9 +17,9 @@ sys.path.append('../sepsis_def/')
 from sepsis_3 import sepsis3
 
 sys.path.append('../machine_learning/')
-from preprocessing import make_train_val_test_split
+from preprocessing import make_train_val_test_split, make_cv5_splits
 from train import train_main
-from create_latex_table import make_big_latex_table
+from create_latex_table import make_big_latex_table, compute_summary_file
 
 
 
@@ -34,7 +36,7 @@ def parse_args():
     parser.add_argument("--interpret", action="store_true")
     parser.add_argument("--neptune", default=False, help="Log to Neptune?")
     parser.add_argument("--normalize", default=True, action="store_true", help="Normalize input features?")
-    parser.add_argument("--cross_valid", default=True, action="store_true", help="Enable cross-validation?")
+    parser.add_argument("--cross_valid", default=False, action="store_true", help="Enable cross-validation?")
     parser.add_argument("--fold", default=1, type=int, help="Cross-validation fold number")
     parser.add_argument("--seed", default=42, type=int, help="Random seed for reproducibility")
     parser.add_argument("--correlation", action="store_true", help="Do correlation analysis?")
@@ -168,16 +170,20 @@ def main(data_setup, sepsis_setup_file, args, missing_values="lcvf"):
     with open(sepsis_setup_file, "r", encoding="utf-8") as f:
         sepsis_setups = json.load(f)
     data_dic , idx2label = create_dataset(data_setup, sepsis_setups, missing_values)
-    make_train_val_test_split(data_dic, dataset_name="umm", seed=17, train_frac=0.7, val_frac=0.1, test_frac=0.2,)
+    if args.cross_valid:
+        make_cv5_splits(data_dic,dataset_name="umm", seed=17, val_strategy="nested", val_frac=0.2, fold_num=args.fold)
+    else:
+        make_train_val_test_split(data_dic, dataset_name="umm", seed=17, train_frac=0.7, val_frac=0.1, test_frac=0.2,)
     label2idx = {v: k for k, v in idx2label.items()}
+    args.group = f"window_${args.interval}_${args.learning_rate}_${args.warmup_steps}_${args.decay_steps}_${args.epochs}_${args.seed}"
     for key in tqdm(idx2label):
         args.name = f"UMM_${key}_lr${args.learning_rate}_interval${args.interval}_fold${args.fold}"
         args.label = idx2label[key]
-        args.group = f"window_${args.interval}_${args.learning_rate}_${args.warmup_steps}_${args.decay_steps}_${args.epochs}_${args.seed}"
         train_main(args, label2idx)
         gc.collect()
         torch.cuda.empty_cache()
         torch.cuda.ipc_collect()
+    compute_summary_file(args)
     latex = make_big_latex_table(
         'prediction_results/' + args.group+ "/summary.json",
         balanced=True,

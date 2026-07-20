@@ -13,7 +13,6 @@ import numpy as np
 from datetime import datetime
 
 from tqdm import tqdm
-import wandb
 import pandas as pd
 from typing import List, Tuple
 
@@ -322,20 +321,6 @@ def do_auroc(true, scores, save_loc, part="test"):
     plt.close()
     print(f"Saved AUROC Curve at {save_loc}.")
 
-    # log as interactive ROC
-    wandb_plot = wandb.plot.roc_curve(
-        y_true=true,
-        y_probas=np.stack([1 - scores, scores], axis=1),  # (N, 2)
-        labels=["negative", "positive"]
-    )
-    try:
-        wandb.log({
-            f"{part}/auroc": auroc,
-            # f"{part}/roc_curve": wandb_plot,
-            # f"{part}/roc_image": wandb.Image(save_loc)
-        })
-    except Exception as e:
-        print("Error logging AUROC to wandb:", e)
 
     return auroc
 
@@ -363,23 +348,6 @@ def do_pr_auc(true, scores, save_loc, part="test"):
     plt.savefig(save_loc, dpi=300)
     plt.close()
     print(f"Saved PR Curve at {save_loc}.")
-
-
-    # Interactive PR curve
-    wandb_plot = wandb.plot.pr_curve(
-    y_true=true,
-    y_probas=np.stack([1 - scores, scores], axis=1),  # (N, 2)
-    labels=["negative", "positive"]
-    )
-    try:
-        wandb.log({
-                f"{part}/pr_auroc": pr_auc,
-                # f"{part}/pr_curve": wandb_plot,
-                # f"{part}/pr_image": wandb.Image(save_loc)
-            })
-    except Exception as e:
-        print("Error logging PR AUC to wandb:", e)
-
     return pr_auc
 
 def validate(
@@ -507,40 +475,6 @@ def validate(
                 fore_savepath + f"_pr_auroc_{epoch}_{part}.png",
                 part=part
             )
-
-        if args.wandb:
-
-            log_dict = { "epoch": epoch, f"{part}/loss": val_loss_p}
-
-            for i, th in enumerate(threshs):
-                log_dict = {
-                        "threshold": float(th),
-                        f"{part}/acc": float(acc[i]),
-                        f"{part}/tp": float(tp[i]),
-                        f"{part}/tn": float(tn[i]),
-                        f"{part}/fp": float(fp[i]),
-                        f"{part}/fn": float(fn[i]),
-                        f"{part}/sens": float(sens[i]),
-                        f"{part}/spec": float(spec[i]),
-                        f"{part}/f1": float(f1[i]),
-                        f"{part}/precision": float(precision[i]),
-                        f"{part}/recall": float(recall[i]),
-                    }
-
-                run.log(log_dict)
- 
-
-            print(f"Logged {part} metrics to wandb.")
-                
- 
-            
-            if args.predict:
-                pass
-                df = pd.DataFrame(predictions)
-                df.drop(columns=["x"], inplace=True)  # drop input data
-                table = wandb.Table(dataframe=df)
-                run.log({f"{part}-predictions": table})
-                print(f"Logged {part} predictions to wandb.")
     return val_loss_p, np.max(f1), threshs[np.argmax(f1)], auroc, tp, tn, fp, fn  # return best F1's threshold index and value
 
 
@@ -675,7 +609,6 @@ def train(
             pin_memory=True
         )
         args.pos_weight = 1
-        wandb.config.update({"pos_weight": args.pos_weight}, allow_val_change=True)
         print("Using balanced batches with pos_weight=1.")
         
     else:
@@ -738,16 +671,6 @@ def train(
             optimizer.step()
             scheduler.step()
             
-            if args.wandb:
-                log_dict = {
-                    "train/lr": optimizer.param_groups[0]['lr'],
-                    "epoch": e,
-                    "step": global_step,
-                    "train/batch_loss": loss.item(),
-                    "train/loss": train_loss / N
-                }
-
-                run.log(log_dict)
         # -------------- VALIDATION ---------------
         part = "val"
         print(f"Validating on {part} ...")
@@ -782,12 +705,6 @@ def train(
             torch.save(model.state_dict(), ckpt_f1)
             print(f"Saved model at {ckpt_f1}")
             best_epoch = e
-            try:
-                wandb.log({part: {"best_f1": best_f1, "best_f1_epoch": e, 
-                                  "best_f1_threshold": best_f1_thrsh, "best_f1_model_path": ckpt_f1,
-                                  "step": global_step}})
-            except Exception as e:
-                print("Error logging best F1 to wandb:", e)
         if auroc > best_auroc:
             try:
                 os.remove(ckpt_auroc)
@@ -801,11 +718,5 @@ def train(
             torch.save(model.state_dict(), ckpt_auroc)
             print(f"Saved model at {ckpt_auroc}")
             # best_epoch = e
-            try:
-                wandb.log({part: {"best_auroc": best_auroc, "best_auroc_epoch": e,
-                                    "best_auroc_threshold": best_auroc_thrsh, "best_auroc_model_path": ckpt_auroc, 
-                                    "step": global_step}})
-            except Exception as e:
-                print("Error logging best AUROC to wandb:", e)
     print('Training has ended.')
     return ckpt_auroc, ckpt_f1, best_f1_thrsh, best_auroc_thrsh, best_f1_epoch, best_auroc_epoch
