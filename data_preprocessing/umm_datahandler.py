@@ -50,10 +50,10 @@ class umm_data_agent:
 
         data=(data[["encounterid", "encounternumber", "hour", "variablename", "value", "TABLE",  "textvalue"]])
 
-        mibi = pd.read_csv(open(mibi_file, 'r'), delimiter="|")
+        mibi = pd.read_csv(open(mibi_file, 'r'))
         data = self.init_mibi_data(data, demo, mibi, mins, ranges)
 
-        anti = pd.read_csv(open(antibio_file, 'r'), delimiter="|")
+        anti = pd.read_csv(open(antibio_file, 'r'))
         data = self.init_anti_data(data, demo, anti, mins, ranges)
 
         vent = pd.read_csv(open(vent_file, 'r'), delimiter=",")
@@ -124,17 +124,9 @@ class umm_data_agent:
 
     def init_demo_data(self, data, demo):
         demo = demo.rename(columns={'encounterId': 'encounterid', 'encounterNumber': 'encounternumber'})
-        gender_rows = (
-            demo[['encounterid', 'gender']]
-            .rename(columns={'gender': 'value'})
-            .assign(charttime=pd.NaT, variablename='Gender')
-        )
-        gender_rows = gender_rows[gender_rows['value'].notnull()]
-        minutes_per_year = 60 * 24 * 365.25
         age_rows = (
-            demo[['encounterid', 'age']]
-            .assign(value = demo['age'] / minutes_per_year)  
-            .drop(columns='age')
+            demo[['encounterid']]
+            .assign(value = demo['age'])  
             .assign(charttime=pd.NaT, variablename='Age')
         )
         weight_rows = (
@@ -142,13 +134,12 @@ class umm_data_agent:
             .assign(value = 80)
             .assign(charttime=pd.NaT, variablename='Weight')
         )
-        age_rows = age_rows[age_rows['value'].notnull()]
-        for df in (gender_rows, age_rows, weight_rows):
+        #age_rows = age_rows[age_rows['value'].notnull()]
+        for df in (age_rows, weight_rows):
             df['value'] = df['value'].astype(object)   
-        gender_rows = gender_rows[data.columns]
         age_rows = age_rows[data.columns]
         weight_rows = weight_rows[data.columns]
-        data = pd.concat([data, gender_rows, age_rows, weight_rows], ignore_index=True)
+        data = pd.concat([data, age_rows, weight_rows], ignore_index=True)
         data["TABLE"] = "Data"
         data["textvalue"] = ""
         data = pd.merge(data, demo, on='encounterid', how='left')
@@ -156,7 +147,8 @@ class umm_data_agent:
         return data, demo
     
     def init_icd_data(self, data, demo, icds):
-        icds = icds[["encounternumber", "ICD_ver", "ICD_pri"]]
+        icds = icds[["encounternumber", "ICD_pri"]]
+        icds["ICD_ver"] = 2014
         icds = pd.merge(icds, demo, on='encounternumber', how='left')
         icds["TABLE"] = "Diagnoses"
         icds["textvalue"] = ""
@@ -167,6 +159,7 @@ class umm_data_agent:
         )
         icd_rows    = icd_rows[data.columns]
         data = pd.concat([data, icd_rows], ignore_index=True)
+        data = data.dropna(subset=["encounterid"])
         return data
 
     def time_to_hours(self, data):
@@ -181,22 +174,10 @@ class umm_data_agent:
         ranges = data.groupby('encounterid')['charttime'].agg(['min','max']).reset_index()
         data["hour"] = (data['charttime'] - data['encounterid'].map(mins) )/ pd.Timedelta(hours=1)
         max_hours = data.groupby('encounterid')['hour'].max()
+        print(data["encounterid"].unique())
         days_change_dic = {pa_id:create_day_change(mins[pa_id], max_hours[pa_id]) for pa_id in data["encounterid"].unique()}
         return data, mins, ranges, days_change_dic
     
-    def init_text_data(self, data, demo, texts, mins):
-        texts= (texts[["encounterId", "chartTime", "verboseForm", "kategorie"]])
-        texts["TABLE"] = "TEXT"
-        texts["value"]=-100
-        texts.rename(columns={"encounterId": "encounterid", "chartTime":"charttime", "kategorie":"variablename", "verboseForm":"textvalue"}, inplace=True)
-        texts = pd.merge(texts, demo, on='encounterid', how='left')
-        texts=(texts[["encounterid", "encounternumber", "charttime", "variablename", "value", "TABLE",  "textvalue"]])
-        texts["charttime"] = pd.to_datetime(texts["charttime"], errors="coerce")
-        texts["hour"] = (texts['charttime'] - texts['encounterid'].map(mins))/ pd.Timedelta(hours=1)
-        data=(data[["encounterid", "encounternumber", "hour", "variablename", "value", "TABLE",  "textvalue"]])
-        texts = (texts[["encounterid", "encounternumber", "hour", "variablename", "value", "TABLE",  "textvalue"]])
-        data = pd.concat([data, texts], ignore_index=True)
-        return data
     
     def init_mibi_data(self, data, demo, mibi, mins, ranges):
         mibi = pd.merge(mibi, demo, on='encounternumber', how='left')
@@ -223,9 +204,8 @@ class umm_data_agent:
         anti = pd.merge(anti, demo, on='encounterid', how='left')
         anti["charttime"] = pd.to_datetime(anti["charttime"], errors="coerce")
         anti["hour"] = (anti['charttime'] - anti['encounterid'].map(mins))/ pd.Timedelta(hours=1) 
-        anti_short = anti[["encounterid", "encounternumber", "charttime", "hour", "verboseForm", "valueNumber", "baseValueNumber", "isPrescribed","mainState","actionState"]]
+        anti_short = anti[["encounterid", "encounternumber", "charttime", "hour", "verboseForm"]]
         anti_short = anti_short.sort_values(by=['charttime'])
-        anti_short = anti_short[anti_short['valueNumber'].notnull()]
         anti_short = anti_short[anti_short['hour'].notnull()]
         anti_short["TABLE"]="Antibiotics"
         anti_short["textvalue"]=""
@@ -322,33 +302,6 @@ class umm_data_agent:
         gold = gold[~gold['encounterid'].isin(filter_out_ts_ind)]
         return gold, good_indices, data
 
-    def init_questionnaire_data(self, questionnaire, demo, mins, ranges):
-        questionnaire = questionnaire.rename(columns={"EncounterNumber":"encounternumber"})
-        questionnaire = pd.merge(questionnaire, demo, on='encounternumber', how='left')
-        questionnaire["charttime"] = pd.to_datetime(questionnaire["charttime"], errors="coerce")
-        questionnaire_filtered = (
-            questionnaire.merge(ranges, on='encounterid', how='left')
-                .query('charttime >= min and charttime <= max')
-        )
-        questionnaire = questionnaire_filtered
-        questionnaire["hour"] = (questionnaire['charttime'] - questionnaire['encounterid'].map(mins))/ pd.Timedelta(hours=1)
-        dictionary = dict()
-        for index, row in questionnaire.iterrows():
-            #print(row)
-            ts_ind = row["encounterid"]
-            hour = row["hour"]
-            if ts_ind not in dictionary:
-                dictionary[ts_ind]=dict()
-            if hour not in dictionary[ts_ind]:
-                dictionary[ts_ind][hour]=dict()
-            for i in range(1, 7):
-                key_key = "description"+str(i)
-                value_key = "value"+str(i)
-                key = row[key_key]
-                value = row[value_key]
-                if isinstance(key, str) or (not math.isnan(key)):
-                    dictionary[ts_ind][hour][key]=value
-        return dictionary
     
     def compute_icd_dict(self, data):
         icds  = data.query("TABLE=='Diagnoses'").copy()
@@ -551,6 +504,8 @@ class umm_data_agent:
                 # No data for this patient — fill with zeros
                 data_dict[ts_id]["supplementary_sofa"] = np.zeros((n_hours, len(sofa_var_names)))
         for ts_id in data_dict.keys():
+            if not(ts_id in demo_dict):
+                continue
             data_dict[ts_id].update({'demographics': demo_dict[ts_id]})
             data_dict[ts_id].update({'blood_cultures': blood_dict[ts_id]})
             data_dict[ts_id].update({'fluid_cultures': fluid_dict[ts_id]})
