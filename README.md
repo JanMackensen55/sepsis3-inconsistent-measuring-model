@@ -1,4 +1,4 @@
-# Sepsis-3 is an Inconsistent Measurement Model Limiting Its Use for AI Prediction on Real-World Data
+# Implementation Variability Makes Sepsis-3 an Inconsistent Measuring Model for Early AI Prediction on Clinical Data
 
 This repository provides access to Experiments 1 and 2 from the paper **"Sepsis-3 is an inconsistent measurement model limiting its use for AI prediction on real-world data"**.
 
