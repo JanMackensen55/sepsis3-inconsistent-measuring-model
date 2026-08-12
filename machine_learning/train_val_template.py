@@ -413,7 +413,9 @@ def validate(
                     predictions.append({
                         "x": inp.cpu().tolist(),
                         "y": y.cpu().item(),
-                        "prediction": out.item()
+                        "prediction": out.item(),
+                        "threshold": float(threshs[0]),
+                        "predicted_label": int(out.item() > threshs[0])
                     })
 
             if args.task == "class":
@@ -475,7 +477,7 @@ def validate(
                 fore_savepath + f"_pr_auroc_{epoch}_{part}.png",
                 part=part
             )
-    return val_loss_p, np.max(f1), threshs[np.argmax(f1)], auroc, tp, tn, fp, fn  # return best F1's threshold index and value
+    return val_loss_p, np.max(f1), threshs[np.argmax(f1)], auroc, tp, tn, fp, fn, predictions  # return best F1's threshold index and value
 
 
 
@@ -674,11 +676,9 @@ def train(
         # -------------- VALIDATION ---------------
         part = "val"
         print(f"Validating on {part} ...")
-        val_loss_p, opt_f1, opt_thrsh, auroc, tp, tn, fp, fn = validate(
+        val_loss_p, opt_f1, opt_thrsh, auroc, tp, tn, fp, fn, predictions = validate(
             valid_x,
             valid_y,
-            # fore_train_op, # NOTE: OVERFIT
-            # fore_train_y, # NOTE: OVERFIT
             savepath,
             model,
             args,

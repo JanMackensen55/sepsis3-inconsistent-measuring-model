@@ -82,7 +82,7 @@ def test(test_pickle, part, savepath, model, args, device, run,
                 test_y = [test_y[i] for i in selected_indices]
                 print(f"Balanced test set to {len(test_y)} samples ({n_samples} pos and {n_samples} neg).")
             
-            tst_loss_p, tst_f1, tst_thrsh, tst_auroc, tst_tp, tst_tn, tst_fp, tst_fn = validate(
+            tst_loss_p, tst_f1, tst_thrsh, tst_auroc, tst_tp, tst_tn, tst_fp, tst_fn, tst_predictions = validate(
                 test_x,
                 test_y,
                 savepath,
@@ -97,7 +97,7 @@ def test(test_pickle, part, savepath, model, args, device, run,
             print(f"Tested, achieved {tst_loss_p} loss, {tst_auroc} auroc, {tst_f1} f1 at {tst_thrsh} threshold, finishing up!")
     return {part: {'f1': tst_f1, 'auroc': tst_auroc, 'thrsh': tst_thrsh,
             'tp': tst_tp[0], 'tn': tst_tn[0], 'fp': tst_fp[0], 'fn': tst_fn[0],
-            'num_samples': len(test_y), 'num_pos': sum(test_y), 'num_neg': len(test_y) - sum(test_y)}}
+            'num_samples': len(test_y), 'num_pos': sum(test_y), 'num_neg': len(test_y) - sum(test_y), 'predictions': predictions}}
         
 def json_safe(obj):
     if isinstance(obj, np.integer):
@@ -121,8 +121,8 @@ def seed_everything(seed=42):
 
 
 
-def train_main(args, label2idx):
-    seed_everything(args.seed)
+def train_main(args, label2idx, seed):
+    seed_everything(seed)
     run = {}
         
     print(args)
@@ -192,6 +192,7 @@ def train_main(args, label2idx):
         val_x, val_y = preprocess(val_dct, args, normalize=args.normalize)
         print(f"Loaded validation data with shape ({len(val_x)}, length, {val_x[0].shape[-1]}) and {len(val_y)}.")
         if args.balanced_val:
+            seed_everything(42)
             # create balanced val set
             pos_indices = [i for i, y in enumerate(val_y) if y == 1]
             neg_indices = [i for i, y in enumerate(val_y) if y == 0]
@@ -205,7 +206,7 @@ def train_main(args, label2idx):
             val_x = [val_x[i] for i in selected_indices]
             val_y = [val_y[i] for i in selected_indices]
             print(f"Balanced val set to {len(val_y)} samples ({n_samples} pos and {n_samples} neg).")
-
+    seed_everything(seed)
     mean_trn = torch.Tensor(mean_trn).to(dtype=torch.float32).to(device)
     std_trn = torch.Tensor(std_trn).to(dtype=torch.float32).to(device)
     normalize = lambda t: (t.to(mean_trn.device) - mean_trn) / (std_trn + 1e-8)
@@ -276,7 +277,7 @@ def train_main(args, label2idx):
             eval_x = val_x
             eval_y = val_y
 
-        tst_loss_p, tst_f1, tst_thrsh, tst_auroc, tst_tp, tst_tn, tst_fp, tst_fn = validate(
+        tst_loss_p, tst_f1, tst_thrsh, tst_auroc, tst_tp, tst_tn, tst_fp, tst_fn, tst_predictions = validate(
             eval_x,
             eval_y,
             savepath,

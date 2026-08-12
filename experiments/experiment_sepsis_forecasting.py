@@ -19,7 +19,9 @@ from sepsis_3 import sepsis3
 sys.path.append('../machine_learning/')
 from preprocessing import make_train_val_test_split, make_cv5_splits
 from train import train_main
-from create_latex_table import make_big_latex_table, compute_summary_file
+from create_latex_table import compute_summary_file
+from inference import eval_seed
+from permutation_test import do_permutation_test
 
 
 
@@ -38,10 +40,10 @@ def parse_args():
     parser.add_argument("--normalize", default=True, action="store_true", help="Normalize input features?")
     parser.add_argument("--cross_valid", default=False, action="store_true", help="Enable cross-validation?")
     parser.add_argument("--fold", default=1, type=int, help="Cross-validation fold number")
-    parser.add_argument("--seed", default=42, type=int, help="Random seed for reproducibility")
+    parser.add_argument("--seed", default=[40, 41, 42, 43, 44, 45, 46, 47, 48, 49], type=list, help="Random seeds for reproducibility")
     parser.add_argument("--correlation", action="store_true", help="Do correlation analysis?")
     parser.add_argument("--feats", nargs="+", help="List of feature Names of interest.")
-    parser.add_argument("--predict", default=False, help="Save (x,y,prediction) triples on test data instead of training (i.e. similar to --test_only")
+    parser.add_argument("--predict", default=True, help="Save (x,y,prediction) triples on test data instead of training (i.e. similar to --test_only")
     parser.add_argument("--shap", action="store_true", help="Do Shapley Value Analysis and exit. Only really makes sense in combination with --pretrained_model")
     parser.add_argument("--shap_n_bg", default=32, type=int, help="Number of background samples for shap explainer")
     parser.add_argument("--shap_n_test", default=32, type=int, help="Number of test samples for shap explainer")
@@ -166,7 +168,7 @@ def create_dataset(setup_file, setups, missing_values):
     idx2labels.update({i+1:name for i, name in enumerate(names)})
     return new_dic, idx2labels
 
-def main(data_setup, sepsis_setup_file, args, missing_values="lcvf"):
+def main(data_setup, sepsis_setup_file, args, test_seeds, missing_values="lcvf"):
     with open(sepsis_setup_file, "r", encoding="utf-8") as f:
         sepsis_setups = json.load(f)
     data_dic , idx2label = create_dataset(data_setup, sepsis_setups, missing_values)
@@ -175,28 +177,25 @@ def main(data_setup, sepsis_setup_file, args, missing_values="lcvf"):
     else:
         make_train_val_test_split(data_dic, dataset_name="umm", seed=17, train_frac=0.7, val_frac=0.1, test_frac=0.2,)
     label2idx = {v: k for k, v in idx2label.items()}
-    args.group = f"window_${args.interval}_${args.learning_rate}_${args.warmup_steps}_${args.decay_steps}_${args.epochs}_${args.seed}"
-    for key in tqdm(idx2label):
-        args.name = f"UMM_${key}_lr${args.learning_rate}_interval${args.interval}_fold${args.fold}"
-        args.label = idx2label[key]
-        train_main(args, label2idx)
-        gc.collect()
-        torch.cuda.empty_cache()
-        torch.cuda.ipc_collect()
-    compute_summary_file(args)
-    latex = make_big_latex_table(
-        'prediction_results/' + args.group+ "/summary.json",
-        balanced=True,
-        interval=args.interval,
-        stride=args.stride,
-        cv=False,
-        output_path=f"prediction_results/" + args.group + "/table.tex",
-    )
-    print(latex)
+    for seed in tqdm(args.seed):
+        args.group = f"window_${args.interval}_${args.learning_rate}_${args.warmup_steps}_${args.decay_steps}_${args.epochs}_${seed}"
+        for key in tqdm(idx2label):
+            args.name = f"UMM_${key}_lr${args.learning_rate}_interval${args.interval}_fold${args.fold}"
+            args.label = idx2label[key]
+            train_main(args, label2idx, seed)
+            gc.collect()
+            torch.cuda.empty_cache()
+            torch.cuda.ipc_collect()
+        compute_summary_file(args)
+        for test_seed in test_seeds:
+            eval_seed(args, label2idx, test_seed)
+    do_permutation_test(args)
+    
+
 
 
 if __name__=="__main__":
     args = parse_args()
-    main("experiment_setups/umm_sepsis3_setup.json", "experiment_setups/forecasting_setup.json", args)
+    main("experiment_setups/umm_sepsis3_setup.json", "experiment_setups/forecasting_setup.json", args, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
 
 
